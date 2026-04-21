@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Signal — Know How You're Seen</title>
+  <meta name="description" content="AI-powered LinkedIn profile audits built for executives. See exactly how recruiters and hiring managers read your profile — and what to change." />
+  <meta property="og:title" content="Executive Signal — Know How You're Seen" />
+  <meta property="og:description" content="AI-powered LinkedIn profile audits built for executives." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230891B2'/><text y='22' x='5' font-size='18' fill='white'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+ 
+  <style>
+    /* ── Design Tokens (mirrors globals.css light theme) ───────── */
+    :root {
+      --bg:              #F0FAFB;
+      --surface:         #FFFFFF;
+      --surface-alt:     #E6F5F7;
+      --border:          #C8DDE2;
+      --border-card:     #C8DDE2;
+      --border-subtle:   #C8DDE2;
+      --border-focus:    #0891B2;
+      --text-primary:    #0A1C20;
+      --text-secondary:  #2D6473;
+      --text-muted:      #567E8A;
+      --text-accent:     #0E4A5C;
+      --accent:          #0891B2;
+      --accent-deep:     #0E7490;
+      --success:         #059669;
+      --warning:         #D97706;
+      --danger:          #DC2626;
+      --shadow-card:     0 1px 3px rgba(10,28,32,.07), 0 4px 12px rgba(10,28,32,.05);
+      --radius-sm:       6px;
+      --radius-md:       10px;
+      --radius-lg:       14px;
+      --radius-xl:       18px;
+      --font:            'Inter', system-ui, -apple-system, sans-serif;
+      --gradient-cta:    linear-gradient(135deg, #0891B2 0%, #0E7490 60%, #155E75 100%);
+      --gradient-brand:  linear-gradient(120deg, #155E75 0%, #0891B2 50%, #06B6D4 100%);
+    }
+ 
+    /* ── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+ 
+    /* ── Nav ───────────────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(240,250,251,.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 54px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-wordmark {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none;
+    }
+    .nav-icon {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: var(--gradient-cta);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; color: #fff; flex-shrink: 0;
+    }
+    .nav-name {
+      font-size: 14px; font-weight: 700; letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+    .nav-badge {
+      font-size: 10px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(8,145,178,.08);
+      border: 1px solid rgba(8,145,178,.2);
+      padding: 3px 9px; border-radius: 999px;
+    }
+ 
+    /* ── Sections ──────────────────────────────────────────────── */
+    .section {
+      padding: 72px 24px;
+    }
+    .section-alt { background: var(--surface); }
+    .section-teal { background: var(--surface-alt); }
+    .section-inner {
+      max-width: 900px; margin: 0 auto; width: 100%;
+    }
+    .section-narrow {
+      max-width: 680px; margin: 0 auto; width: 100%;
+    }
+ 
+    /* ── Overline / section label ──────────────────────────────── */
+    .overline {
+      display: block;
+      font-size: 10px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 10px;
+    }
+ 
+    /* ── Chips ─────────────────────────────────────────────────── */
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 600; letter-spacing: .04em;
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .chip-accent {
+      color: var(--accent);
+      background: rgba(8,145,178,.08);
+      border: 1px solid rgba(8,145,178,.2);
+    }
+    .chip-muted {
+      color: var(--text-muted);
+      background: rgba(86,126,138,.07);
+      border: 1px solid rgba(86,126,138,.15);
+    }
+    .chip-warning {
+      color: var(--warning);
+      background: rgba(217,119,6,.07);
+      border: 1px solid rgba(217,119,6,.15);
+      font-size: 10.5px;
+    }
+    .chip-launching {
+      color: #059669;
+      background: rgba(5,150,105,.08);
+      border: 1px solid rgba(5,150,105,.2);
+    }
+    .chip-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: currentColor;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .5; transform: scale(.85); }
+    }
+ 
+    /* ── Buttons ───────────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--gradient-cta);
+      color: #fff; font-size: 14px; font-weight: 700;
+      font-family: var(--font);
+      padding: 12px 28px; border-radius: var(--radius-md);
+      text-decoration: none; border: none; cursor: pointer;
+      transition: opacity .15s, transform .1s;
+      letter-spacing: -.01em; white-space: nowrap;
+    }
+    .btn-primary:hover  { opacity: .88; }
+    .btn-primary:active { transform: scale(.98); }
+ 
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent;
+      color: var(--text-accent); font-size: 14px; font-weight: 600;
+      font-family: var(--font);
+      padding: 11px 24px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-card);
+      text-decoration: none; cursor: pointer;
+      transition: border-color .15s, box-shadow .15s;
+      letter-spacing: -.01em; white-space: nowrap;
+    }
+    .btn-outline:hover { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(8,145,178,.08); }
+ 
+    /* ── Hero ──────────────────────────────────────────────────── */
+    .hero-section {
+      padding: 90px 24px 80px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 760px; margin: 0 auto; width: 100%;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .hero-launching {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800; letter-spacing: -.04em; line-height: 1.05;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .hero-h1 {
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 700; line-height: 1.2;
+      letter-spacing: -.02em;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+    .hero-h1 span { color: var(--text-secondary); font-weight: 700; }
+    .hero-sub {
+      font-size: 1.02rem; color: var(--text-secondary);
+      line-height: 1.78; max-width: 560px; margin-bottom: 34px;
+    }
+    .hero-ctas {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .hero-note {
+      font-size: .75rem; color: var(--text-muted);
+      margin-bottom: 44px; line-height: 1.5;
+    }
+ 
+    /* Trust strip */
+    .trust-strip {
+      display: flex; flex-wrap: wrap; gap: 8px 20px;
+      padding: 16px 0; border-top: 1px solid var(--border-subtle);
+      justify-content: center;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: .78rem; color: var(--text-muted); font-weight: 500;
+    }
+    .trust-check {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: rgba(5,150,105,.1);
+      border: 1px solid rgba(5,150,105,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; color: var(--success);
+      flex-shrink: 0;
+    }
+ 
+    /* ── Countdown ─────────────────────────────────────────────── */
+    .countdown-section {
+      padding: 64px 24px;
+      background: var(--bg);
+    }
+    .countdown-label {
+      text-align: center; font-size: 10px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 20px;
+    }
+    .countdown {
+      display: flex; justify-content: center; gap: 10px;
+    }
+    .cd-unit {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 16px 14px 12px;
+      min-width: 72px;
+      box-shadow: var(--shadow-card);
+    }
+    .cd-number {
+      font-size: 30px; font-weight: 800;
+      letter-spacing: -.04em; line-height: 1;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 44px; text-align: center;
+    }
+    .cd-label {
+      font-size: 10px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+    .cd-sep {
+      display: flex; align-items: center; padding-bottom: 22px;
+      color: var(--border); font-size: 22px;
+    }
+ 
+    /* ── Waitlist ──────────────────────────────────────────────── */
+    .waitlist-box {
+      max-width: 520px; margin: 40px auto 0;
+      text-align: center;
+    }
+    .waitlist-heading {
+      font-size: 18px; font-weight: 700;
+      letter-spacing: -.02em; color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .waitlist-sub {
+      font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px;
+    }
+    .waitlist-form {
+      display: flex; gap: 8px; width: 100%;
+    }
+    .waitlist-input {
+      flex: 1; height: 44px; padding: 0 14px;
+      font-size: 14px; font-family: var(--font);
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 1.5px solid var(--border-card);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .waitlist-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(8,145,178,.1);
+    }
+    .waitlist-input::placeholder { color: #a0b8be; }
+    .waitlist-btn {
+      height: 44px; padding: 0 20px;
+      background: var(--gradient-cta);
+      color: #fff; font-size: 13.5px; font-weight: 700;
+      font-family: var(--font); border: none;
+      border-radius: var(--radius-md); cursor: pointer;
+      white-space: nowrap; letter-spacing: -.01em;
+      transition: opacity .15s, transform .1s;
+    }
+    .waitlist-btn:hover  { opacity: .88; }
+    .waitlist-btn:active { transform: scale(.98); }
+    .waitlist-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .waitlist-success {
+      display: none; align-items: center; justify-content: center;
+      gap: 8px; width: 100%;
+      background: rgba(5,150,105,.07);
+      border: 1px solid rgba(5,150,105,.2);
+      color: #059669; font-size: 13.5px; font-weight: 500;
+      padding: 10px 16px; border-radius: var(--radius-md);
+    }
+    .social-proof {
+      margin-top: 14px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; font-size: 12px; color: var(--text-muted);
+    }
+    .avatars { display: flex; }
+    .avatar {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid var(--bg);
+      margin-left: -6px; font-size: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #fff;
+    }
+    .avatar:first-child { margin-left: 0; }
+    .av1 { background: #0891B2; }
+    .av2 { background: #0E7490; }
+    .av3 { background: #155E75; }
+    .av4 { background: #06B6D4; }
+ 
+    /* ── Sample Audit ──────────────────────────────────────────── */
+    .showcase-section {
+      padding: 72px 24px;
+      background: var(--surface-alt);
+    }
+    .section-header-center { text-align: center; margin-bottom: 36px; }
+    .section-h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      font-weight: 800; letter-spacing: -.028em;
+      line-height: 1.15; color: var(--text-primary);
+    }
+    .section-sub {
+      font-size: .9rem; color: var(--text-muted);
+      max-width: 460px; margin: 10px auto 0;
+      line-height: 1.65;
+    }
+ 
+    /* Role selector */
+    .role-selector {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: center; margin-bottom: 28px;
+    }
+    .role-btn {
+      padding: 7px 16px; border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: .8rem; font-weight: 500;
+      font-family: var(--font); cursor: pointer;
+      transition: all .15s ease; white-space: nowrap;
+    }
+    .role-btn.active {
+      border-color: var(--accent);
+      background: rgba(8,145,178,.1);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .role-context {
+      text-align: center; margin-bottom: 24px;
+      font-size: .77rem; color: var(--text-muted);
+    }
+    .role-context strong { color: var(--text-secondary); }
+ 
+    /* Score panel */
+    .score-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 28px;
+    }
+    .score-cell {
+      padding: 20px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .score-cell-label {
+      font-size: .58rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 10px;
+    }
+    .score-number {
+      font-size: 1.75rem; font-weight: 800;
+      line-height: 1; font-variant-numeric: tabular-nums;
+    }
+    .score-denom {
+      font-size: .58rem; color: var(--text-muted); margin-left: 3px;
+    }
+    .bar-track {
+      height: 4px; background: rgba(8,145,178,.1);
+      border-radius: 99px; overflow: hidden; margin-top: 10px;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 99px;
+      transition: width 1s cubic-bezier(.22,.61,.36,1);
+    }
+    .bar-warning { background: #D97706; }
+    .bar-success { background: #059669; }
+    .bar-accent  { background: var(--accent); }
+    .verdict-badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px; border-radius: 5px;
+      font-size: .7rem; font-weight: 700;
+    }
+    .verdict-hold {
+      background: rgba(217,119,6,.07);
+      border: 1px solid rgba(217,119,6,.15);
+      color: #D97706;
+    }
+    .verdict-shortlist {
+      background: rgba(5,150,105,.06);
+      border: 1px solid rgba(5,150,105,.14);
+      color: #059669;
+    }
+    .verdict-pass {
+      background: rgba(220,38,38,.07);
+      border: 1px solid rgba(220,38,38,.15);
+      color: #DC2626;
+    }
+ 
+    /* Glass panel */
+    .glass-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .tab-bar {
+      display: flex; overflow-x: auto; gap: 0;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg);
+      padding: 0 8px;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 13px 18px;
+      border: none; background: transparent;
+      color: var(--text-muted); font-size: .8rem; font-weight: 500;
+      font-family: var(--font); cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color .15s;
+    }
+    .tab-btn.active {
+      color: var(--accent); font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+    .tab-content { padding: 28px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+ 
+    /* Showcase atoms */
+    .showcase-overline {
+      font-size: .58rem; font-weight: 700;
+      letter-spacing: .09em; text-transform: uppercase;
+      margin-bottom: 10px; display: block;
+    }
+    .showcase-box {
+      padding: 14px 16px; border-radius: var(--radius-md);
+      font-size: .87rem; color: var(--text-secondary);
+      line-height: 1.6; margin-bottom: 14px;
+    }
+    .showcase-box-warn {
+      background: rgba(217,119,6,.05);
+      border: 1px solid rgba(217,119,6,.14);
+    }
+    .showcase-box-good {
+      background: rgba(5,150,105,.05);
+      border: 1px solid rgba(5,150,105,.14);
+      font-weight: 600;
+    }
+    .showcase-note {
+      padding: 10px 14px; border-radius: 9px;
+      background: rgba(8,145,178,.07);
+      border: 1px solid rgba(8,145,178,.14);
+      font-size: .78rem; color: var(--text-muted);
+      margin-top: 10px;
+    }
+    .issue-row, .fix-row {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: .82rem; color: var(--text-secondary);
+      line-height: 1.5; margin-bottom: 7px;
+    }
+    .issue-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #D97706; flex-shrink: 0; margin-top: 5px;
+    }
+    .fix-check { color: var(--success); font-size: .9rem; flex-shrink: 0; margin-top: 1px; }
+ 
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+ 
+    /* Recruiter tab metrics */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-bottom: 22px;
+    }
+    .metric-card {
+      padding: 14px 15px; border-radius: var(--radius-md);
+      background: rgba(86,126,138,.05);
+      border: 1px solid rgba(86,126,138,.08);
+    }
+    .metric-label {
+      font-size: .58rem; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: .09em; margin-bottom: 6px;
+    }
+    .metric-value {
+      font-size: 1.2rem; font-weight: 800;
+    }
+    .signal-row { margin-bottom: 14px; }
+    .signal-label-row {
+      display: flex; justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .signal-label { font-size: .8rem; color: var(--text-secondary); }
+    .signal-score { font-size: .8rem; font-weight: 700; color: var(--text-primary); }
+ 
+    .hesitation-wrap {
+      padding: 14px 16px; border-radius: var(--radius-md);
+      background: rgba(217,119,6,.06);
+      border: 1px solid rgba(217,119,6,.14);
+    }
+    .hesitation-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+ 
+    /* ── What you get ──────────────────────────────────────────── */
+    .wyg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .wyg-card {
+      padding: 24px 22px;
+      background: var(--bg);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+    }
+    .wyg-num {
+      font-size: .6rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px; display: block;
+    }
+    .wyg-title {
+      font-size: .95rem; font-weight: 700;
+      color: var(--text-primary); margin-bottom: 7px;
+      line-height: 1.3;
+    }
+    .wyg-desc {
+      font-size: .83rem; color: var(--text-secondary);
+      line-height: 1.67; margin: 0;
+    }
+ 
+    /* ── Footer ────────────────────────────────────────────────── */
+    footer {
+      padding: 28px 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-muted);
+      background: var(--surface);
+    }
+    footer a {
+      color: var(--text-muted); text-decoration: none;
+      border-bottom: 1px solid transparent; transition: border-color .15s;
+    }
+    footer a:hover { border-bottom-color: var(--text-muted); }
+ 
+    /* ── Divider ───────────────────────────────────────────────── */
+    hr { border: none; border-top: 1px solid var(--border); }
+ 
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .hero-h1 { font-size: 2rem; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-outline { text-align: center; }
+      .countdown { gap: 6px; }
+      .cd-unit { min-width: 58px; padding: 12px 8px 10px; }
+      .cd-number { font-size: 24px; min-width: 34px; }
+      .waitlist-form { flex-direction: column; }
+      .tab-content { padding: 18px; }
+      .score-panel { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- ── Nav ──────────────────────────────────────────────────────── -->
+<nav class="nav">
+  <a class="nav-wordmark" href="https://executivesignal.biz" target="_blank" rel="noopener">
+    <div class="nav-icon">⚡</div>
+    <span class="nav-name">Executive Signal</span>
+  </a>
+  <span class="nav-badge">
+    <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:5px;animation:pulse 2s ease-in-out infinite;vertical-align:middle;"></span>
+    Launching soon
+  </span>
+</nav>
+ 
+ 
+<!-- ── Hero ─────────────────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="hero-inner">
+ 
+    <div class="chip chip-launching" style="margin-bottom:28px;">
+      <span class="chip-dot"></span>
+      Coming soon
+    </div>
+ 
+    <div class="hero-launching">Launching Soon</div>
+ 
+    <h1 class="hero-h1">
+      Not a generic AI rewrite.<br />
+      A real-world credibility audit for your profile.
+    </h1>
+ 
+    <p class="hero-sub">
+      See how your profile actually reads to recruiters, hiring managers,
+      and decision-makers — where it communicates authority and where it
+      loses credibility. Executive Signal applies a human-informed
+      evaluation framework, delivered consistently through AI.
+    </p>
+ 
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#sample-audit">View Sample Audit</a>
+      <a class="btn-outline" href="#waitlist">Get Early Access</a>
+    </div>
+ 
+    <p class="hero-note">
+      The analysis draws on how experienced reviewers read profiles. AI makes the framework consistent and fast.
+    </p>
+ 
+    <div class="trust-strip">
+      <div class="trust-item"><span class="trust-check">✓</span>No LinkedIn login required</div>
+      <div class="trust-item"><span class="trust-check">✓</span>Data processed and discarded</div>
+      <div class="trust-item"><span class="trust-check">✓</span>One-time payment</div>
+      <div class="trust-item"><span class="trust-check">✓</span>Scored against recruiter criteria</div>
+      <div class="trust-item"><span class="trust-check">✓</span>Results in under a minute</div>
+    </div>
+ 
+  </div>
+</section>
+ 
+ 
+<!-- ── Countdown + Waitlist ──────────────────────────────────────── -->
+<section class="countdown-section" id="waitlist">
+  <p class="countdown-label">Launching in</p>
+  <div class="countdown">
+    <div class="cd-unit">
+      <span class="cd-number" id="cd-days">--</span>
+      <span class="cd-label">Days</span>
+    </div>
+    <div class="cd-sep">·</div>
+    <div class="cd-unit">
+      <span class="cd-number" id="cd-hours">--</span>
+      <span class="cd-label">Hours</span>
+    </div>
+    <div class="cd-sep">·</div>
+    <div class="cd-unit">
+      <span class="cd-number" id="cd-mins">--</span>
+      <span class="cd-label">Mins</span>
+    </div>
+    <div class="cd-sep">·</div>
+    <div class="cd-unit">
+      <span class="cd-number" id="cd-secs">--</span>
+      <span class="cd-label">Secs</span>
+    </div>
+  </div>
+ 
+  <div class="waitlist-box">
+    <p class="waitlist-heading">Get early access</p>
+    <p class="waitlist-sub">Be first in line. Your launch invite, nothing else.</p>
+ 
+    <form class="waitlist-form" id="waitlist-form" novalidate>
+      <input class="waitlist-input" type="email" id="email-input"
+             placeholder="you@company.com" required autocomplete="email" />
+      <button class="waitlist-btn" type="submit" id="waitlist-btn">Notify me</button>
+    </form>
+    <div class="waitlist-success" id="waitlist-success">
+      ✓ &nbsp;You're on the list — we'll be in touch.
+    </div>
+ 
+    <div class="social-proof">
+      <div class="avatars">
+        <div class="avatar av1">J</div>
+        <div class="avatar av2">M</div>
+        <div class="avatar av3">A</div>
+        <div class="avatar av4">R</div>
+      </div>
+      <span>Join 200+ executives already waiting</span>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ── Sample Audit ──────────────────────────────────────────────── -->
+<section class="showcase-section" id="sample-audit">
+  <div class="section-inner">
+ 
+    <div class="section-header-center">
+      <span class="overline">Interactive Sample Audit</span>
+      <h2 class="section-h2">See exactly what your audit reveals</h2>
+      <p class="section-sub">
+        Synthetic sample — not a real profile. Select a role to see how
+        the analysis adapts to different seniority levels.
+      </p>
+    </div>
+ 
+    <!-- Role selector -->
+    <div class="role-selector" id="role-selector">
+      <button class="role-btn active" data-role="executive">C-Suite Executive</button>
+      <button class="role-btn" data-role="engineering">Engineering Manager</button>
+      <button class="role-btn" data-role="product">Product Leader</button>
+      <button class="role-btn" data-role="finance">Finance / Operations</button>
+    </div>
+ 
+    <div class="role-context" id="role-context">
+      Sample: <strong id="role-title">Chief Technology Officer</strong>
+      &nbsp;·&nbsp; Top issue:
+      <em id="role-issue">Generic title and no quantified scope — reads as Director-level, not C-suite</em>
+    </div>
+ 
+    <!-- Score panel -->
+    <div class="score-panel">
+      <div class="score-cell">
+        <div class="score-cell-label" style="color:rgba(217,119,6,.7)">Before</div>
+        <div>
+          <span class="score-number" id="score-before" style="color:#D97706">44</span>
+          <span class="score-denom">/100</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill bar-warning" id="bar-before" style="width:44%"></div>
+        </div>
+      </div>
+ 
+      <div class="score-cell">
+        <div class="score-cell-label" style="color:rgba(5,150,105,.7)">After Rewrite</div>
+        <div>
+          <span class="score-number" id="score-after" style="color:#059669">91</span>
+          <span class="score-denom">/100</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill bar-success" id="bar-after" style="width:91%"></div>
+        </div>
+      </div>
+ 
+      <div class="score-cell">
+        <div class="score-cell-label">Recruiter Verdict</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span class="verdict-badge" id="verdict-before">HOLD</span>
+          <span style="font-size:.7rem;color:rgba(86,126,138,.4)">→</span>
+          <span class="verdict-badge" id="verdict-after">SHORTLIST</span>
+        </div>
+      </div>
+ 
+      <div class="score-cell">
+        <div class="score-cell-label">Shortlist Probability</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div>
+            <span class="score-number" id="short-before" style="font-size:1.45rem;color:#D97706">41</span>
+            <span class="score-denom">% now</span>
+          </div>
+          <div>
+            <span class="score-number" id="short-after" style="font-size:1.45rem;color:#059669">78</span>
+            <span class="score-denom" style="color:rgba(5,150,105,.55)">% rewrite</span>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Tabbed panel -->
+    <div class="glass-panel">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="headline">Headline</button>
+        <button class="tab-btn" data-tab="about">About Section</button>
+        <button class="tab-btn" data-tab="recruiter">Recruiter View</button>
+      </div>
+ 
+      <div class="tab-content">
+ 
+        <!-- Headline tab -->
+        <div class="tab-pane active" id="tab-headline">
+          <div class="two-col">
+            <div>
+              <span class="showcase-overline" style="color:#D97706">Current Headline</span>
+              <div class="showcase-box showcase-box-warn">
+                Technology executive driving cloud platforms, product transformation, and enterprise scale delivery
+              </div>
+              <span class="showcase-overline">Recruiter Flags</span>
+              <div class="issue-row"><span class="issue-dot"></span>No quantified scope — team size or P&amp;L absent</div>
+              <div class="issue-row"><span class="issue-dot"></span>Generic verb 'driving' signals low confidence</div>
+              <div class="issue-row"><span class="issue-dot"></span>No domain specialisation anchor</div>
+            </div>
+            <div>
+              <span class="showcase-overline" style="color:#059669">Optimized Headline</span>
+              <div class="showcase-box showcase-box-good">
+                Chief Technology Officer | P&amp;L Ownership Across $180M Portfolio | Enterprise Cloud &amp; AI Transformation | 3 Platform Launches
+              </div>
+              <span class="showcase-overline">What Changed</span>
+              <div class="fix-row"><span class="fix-check">✓</span>P&amp;L ownership quantified with portfolio value</div>
+              <div class="fix-row"><span class="fix-check">✓</span>Domain anchored: cloud, AI transformation, platform</div>
+              <div class="fix-row"><span class="fix-check">✓</span>Level reads clearly as C-suite — not Director</div>
+              <div class="fix-row"><span class="fix-check">✓</span>Delivery evidence added: 3 platform launches</div>
+            </div>
+          </div>
+          <div class="showcase-note">
+            Estimated shortlist probability impact:
+            <strong style="color:#059669">+37%</strong> from headline optimisation alone.
+          </div>
+        </div>
+ 
+        <!-- About tab -->
+        <div class="tab-pane" id="tab-about">
+          <div class="two-col">
+            <div>
+              <span class="showcase-overline" style="color:#D97706">Current About</span>
+              <div class="showcase-box showcase-box-warn">
+                Leader with experience across platform modernization, cross-functional execution, and
+                technology strategy. Focused on building scalable digital products, improving operating
+                efficiency, and aligning engineering with business outcomes.
+              </div>
+              <span class="showcase-overline">Positioning Gaps</span>
+              <div class="issue-row"><span class="issue-dot"></span>Opening line reads as mid-manager, not executive</div>
+              <div class="issue-row"><span class="issue-dot"></span>Vague scope: no team size, no revenue or budget scale</div>
+              <div class="issue-row"><span class="issue-dot"></span>Outcomes listed without evidence or proof</div>
+            </div>
+            <div>
+              <span class="showcase-overline" style="color:#059669">Optimized Opening Hook</span>
+              <div class="showcase-box showcase-box-good">
+                I lead technology strategy and platform transformation for organizations operating at
+                enterprise scale — with P&amp;L accountability across $180M in infrastructure and digital
+                product investment.
+              </div>
+              <span class="showcase-overline">Signal Improvements</span>
+              <div class="fix-row"><span class="fix-check">✓</span>C-suite authority established in first sentence</div>
+              <div class="fix-row"><span class="fix-check">✓</span>Scope anchored with $180M P&amp;L reference</div>
+              <div class="fix-row"><span class="fix-check">✓</span>Domain authority clear: enterprise tech strategy</div>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Recruiter tab -->
+        <div class="tab-pane" id="tab-recruiter">
+          <div class="metric-grid">
+            <div class="metric-card">
+              <div class="metric-label">Level Estimate</div>
+              <div class="metric-value" style="color:var(--text-primary)">Sr. Director</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Shortlist Probability</div>
+              <div class="metric-value" style="color:#D97706">41%</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Recruiter Verdict</div>
+              <div class="metric-value" style="color:#D97706">HOLD</div>
+            </div>
+          </div>
+ 
+          <span class="showcase-overline">Recruiter Signal Breakdown</span>
+          <div id="signal-bars">
+            <div class="signal-row">
+              <div class="signal-label-row">
+                <span class="signal-label">Leadership Scope</span>
+                <span class="signal-score">58/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bar-accent" style="width:0%" data-w="58%"></div></div>
+            </div>
+            <div class="signal-row">
+              <div class="signal-label-row">
+                <span class="signal-label">Evidence Density</span>
+                <span class="signal-score">35/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bar-accent" style="width:0%" data-w="35%"></div></div>
+            </div>
+            <div class="signal-row">
+              <div class="signal-label-row">
+                <span class="signal-label">Domain Specificity</span>
+                <span class="signal-score">62/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bar-accent" style="width:0%" data-w="62%"></div></div>
+            </div>
+            <div class="signal-row">
+              <div class="signal-label-row">
+                <span class="signal-label">Narrative Clarity</span>
+                <span class="signal-score">70/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bar-accent" style="width:0%" data-w="70%"></div></div>
+            </div>
+          </div>
+ 
+          <div class="hesitation-wrap" style="margin-top:20px">
+            <span class="showcase-overline" style="color:#D97706">Hesitation Reasons</span>
+            <div class="hesitation-tags">
+              <span class="chip chip-warning">No P&amp;L signal</span>
+              <span class="chip chip-warning">Generalist positioning</span>
+              <span class="chip chip-warning">Missing scope quantification</span>
+            </div>
+          </div>
+        </div>
+ 
+      </div><!-- /tab-content -->
+    </div><!-- /glass-panel -->
+ 
+    <!-- Showcase CTA -->
+    <div style="text-align:center">
+      <a class="btn-primary" href="#waitlist">Join the Waitlist →</a>
+      <p style="font-size:.74rem;color:var(--text-muted);margin-top:10px">
+        Free to start · No login required · Full Credibility Audit $17 · Rewrite + Positioning Pack $37
+      </p>
+    </div>
+ 
+  </div>
+</section>
+ 
+ 
+<!-- ── What you get ──────────────────────────────────────────────── -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header-center">
+      <span class="overline">Output</span>
+      <h2 class="section-h2">What you actually get</h2>
+    </div>
+    <div class="wyg-grid">
+      <div class="wyg-card">
+        <span class="wyg-num">01</span>
+        <div class="wyg-title">Executive signal score</div>
+        <p class="wyg-desc">A 0–100 score across the dimensions experienced recruiters actually evaluate — not a readability grade or keyword count.</p>
+      </div>
+      <div class="wyg-card">
+        <span class="wyg-num">02</span>
+        <div class="wyg-title">Strengths and risks</div>
+        <p class="wyg-desc">Specific observations about what your profile communicates well and where it leaks credibility, ranked by hiring impact.</p>
+      </div>
+      <div class="wyg-card">
+        <span class="wyg-num">03</span>
+        <div class="wyg-title">Recruiter-style interpretation</div>
+        <p class="wyg-desc">How a senior recruiter is likely to read your profile on a first pass: the verdict, the hesitation, the question marks.</p>
+      </div>
+      <div class="wyg-card">
+        <span class="wyg-num">04</span>
+        <div class="wyg-title">Rewrite direction</div>
+        <p class="wyg-desc">Concrete guidance on what to change and why — tied to each specific observation, not generic tips.</p>
+      </div>
+      <div class="wyg-card">
+        <span class="wyg-num">05</span>
+        <div class="wyg-title">Before and after examples</div>
+        <p class="wyg-desc">Rewritten versions of your headline, About section, and key bullets — showing the difference between current copy and stronger positioning.</p>
+      </div>
+      <div class="wyg-card">
+        <span class="wyg-num">06</span>
+        <div class="wyg-title">Reasoning behind the feedback</div>
+        <p class="wyg-desc">Each observation explains why it matters in a hiring context — so you understand the judgment, not just the verdict.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ── Footer ────────────────────────────────────────────────────── -->
+<footer>
+  &copy; <span id="year"></span> ValueHuman &nbsp;·&nbsp;
+  <a href="https://www.mycareersignal.com" target="_blank" rel="noopener">mycareersignal.com</a>
+  &nbsp;·&nbsp; Privacy-first. No accounts. No storage.
+  &nbsp;·&nbsp; <a href="mailto:admin@valuehuman.ai">admin@valuehuman.ai</a>
+</footer>
+ 
+ 
+<script>
+  // ── Design tokens ────────────────────────────────────────────
+  const ROLES = {
+    executive:   { title: "Chief Technology Officer",    scoreBefore: 44, scoreAfter: 91, shortBefore: 41, shortAfter: 78, vBefore: "HOLD",    vAfter: "SHORTLIST", issue: "Generic title and no quantified scope — reads as Director-level, not C-suite" },
+    engineering: { title: "Senior Engineering Manager",  scoreBefore: 38, scoreAfter: 82, shortBefore: 35, shortAfter: 71, vBefore: "HOLD",    vAfter: "SHORTLIST", issue: "No team size or delivery evidence — indistinguishable from individual contributor profiles" },
+    product:     { title: "VP of Product Management",   scoreBefore: 51, scoreAfter: 88, shortBefore: 47, shortAfter: 76, vBefore: "HOLD",    vAfter: "SHORTLIST", issue: "Outcomes listed without business impact metrics — shortlist probability drops sharply above Director level" },
+    finance:     { title: "Chief Financial Officer",     scoreBefore: 42, scoreAfter: 87, shortBefore: 39, shortAfter: 74, vBefore: "PASS",    vAfter: "SHORTLIST", issue: "P&L scope and transformation narrative absent — profile fails ATS discovery for CFO-level searches" },
+  };
+ 
+  // ── Verdict styling ──────────────────────────────────────────
+  function verdictClass(v) {
+    if (v === "SHORTLIST") return "verdict-badge verdict-shortlist";
+    if (v === "HOLD")      return "verdict-badge verdict-hold";
+    return "verdict-badge verdict-pass";
+  }
+ 
+  // ── Animated count-up ────────────────────────────────────────
+  function countUp(el, target, duration) {
+    const start = performance.now();
+    function frame(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(ease * target);
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+ 
+  // ── Update score panel ───────────────────────────────────────
+  function updateScores(roleKey) {
+    const r = ROLES[roleKey];
+    const sbEl = document.getElementById('score-before');
+    const saEl = document.getElementById('score-after');
+    const shbEl = document.getElementById('short-before');
+    const shaEl = document.getElementById('short-after');
+    const bbEl  = document.getElementById('bar-before');
+    const baEl  = document.getElementById('bar-after');
+    const vbEl  = document.getElementById('verdict-before');
+    const vaEl  = document.getElementById('verdict-after');
+ 
+    // Reset bars to 0 then animate
+    bbEl.style.width = '0%'; baEl.style.width = '0%';
+    setTimeout(() => {
+      bbEl.style.width = r.scoreBefore + '%';
+      baEl.style.width = r.scoreAfter + '%';
+    }, 60);
+ 
+    countUp(sbEl,  r.scoreBefore,  900);
+    countUp(saEl,  r.scoreAfter,  1100);
+    countUp(shbEl, r.shortBefore,  800);
+    countUp(shaEl, r.shortAfter,  1000);
+ 
+    vbEl.textContent = r.vBefore;
+    vbEl.className = verdictClass(r.vBefore);
+    vaEl.textContent = r.vAfter;
+    vaEl.className = verdictClass(r.vAfter);
+ 
+    document.getElementById('role-title').textContent  = r.title;
+    document.getElementById('role-issue').textContent  = r.issue;
+  }
+ 
+  // ── Role selector ────────────────────────────────────────────
+  document.getElementById('role-selector').addEventListener('click', (e) => {
+    const btn = e.target.closest('.role-btn');
+    if (!btn) return;
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    updateScores(btn.dataset.role);
+  });
+ 
+  // ── Tab switcher ─────────────────────────────────────────────
+  document.querySelector('.tab-bar').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+ 
+    // Animate signal bars when recruiter tab opens
+    if (btn.dataset.tab === 'recruiter') {
+      setTimeout(() => {
+        document.querySelectorAll('#signal-bars .bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.w;
+        });
+      }, 60);
+    }
+  });
+ 
+  // ── Initial score animation on load ─────────────────────────
+  window.addEventListener('load', () => {
+    setTimeout(() => updateScores('executive'), 200);
+  });
+ 
+  // ── Countdown ────────────────────────────────────────────────
+  const LAUNCH_DATE = new Date('2026-06-01T09:00:00');
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    const diff = LAUNCH_DATE - new Date();
+    if (diff <= 0) {
+      ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
+      return;
+    }
+    document.getElementById('cd-days').textContent  = pad(Math.floor(diff / 864e5));
+    document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 864e5) / 36e5));
+    document.getElementById('cd-mins').textContent  = pad(Math.floor((diff % 36e5)  / 6e4));
+    document.getElementById('cd-secs').textContent  = pad(Math.floor((diff % 6e4)   / 1e3));
+  }
+  tick(); setInterval(tick, 1000);
+ 
+  // ── Footer year ──────────────────────────────────────────────
+  document.getElementById('year').textContent = new Date().getFullYear();
+ 
+  // ── Waitlist form ────────────────────────────────────────────
+  const FORM_ENDPOINT = 'https://formspree.io/f/mreralve';
+ 
+  const form    = document.getElementById('waitlist-form');
+  const input   = document.getElementById('email-input');
+  const btn     = document.getElementById('waitlist-btn');
+  const success = document.getElementById('waitlist-success');
+ 
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      input.focus();
+      input.style.borderColor = '#DC2626';
+      setTimeout(() => input.style.borderColor = '', 1500);
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      if (FORM_ENDPOINT) {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        if (!res.ok) throw new Error('Submit failed');
+      } else {
+        await new Promise(r => setTimeout(r, 600));
+      }
+      form.style.display = 'none';
+      success.style.display = 'flex';
+    } catch {
+      btn.disabled = false; btn.textContent = 'Notify me';
+      alert('Something went wrong. Please try again.');
+    }
+  });
+</script>
+ 
+</body>
+</html>
